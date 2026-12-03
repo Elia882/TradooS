@@ -1,0 +1,75 @@
+{
+  "name": "tradoos",
+  "productName": "TradooS",
+  "version": "1.7.5",
+  "description": "TradooS \u2014 the Future is yours. Charting & trading platform.",
+  "main": "src/main/main.js",
+  "author": "TradooS",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/vault.test.js",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable",
+    "build:win": "node build-win.js && electron-builder --win --x64 --prepackaged out/TradooS-win32-x64"
+  },
+  "dependencies": {
+    "ccxt": "4.5.94",
+    "hash-wasm": "4.13.0",
+    "lightweight-charts": "5.3.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "38.8.6",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.tradoos.app",
+    "productName": "TradooS",
+    "copyright": "TradooS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "mt5_bridge/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "mt5_bridge",
+        "to": "mt5_bridge"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TradooS",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "TradooS-Setup-${version}.exe",
+      "language": "1025",
+      "installerLanguages": [
+        "ar_SA",
+        "en_US"
+      ],
+      "multiLanguageInstaller": true
+    }
+  }
+}

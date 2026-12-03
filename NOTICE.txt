@@ -1,0 +1,5 @@
+TradooS uses the following open-source software:
+- TradingView Lightweight Charts™ (Apache License 2.0) — Copyright (c) 2025 TradingView, Inc. https://www.tradingview.com/
+- CCXT (MIT License) — https://github.com/ccxt/ccxt
+- hash-wasm (MIT License) — https://github.com/Daninet/hash-wasm
+- Electron (MIT License) — https://www.electronjs.org/
