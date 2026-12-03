@@ -25,6 +25,22 @@ function fetchT(url, ms = 8000, opts = {}) {
   return net.fetch(url, { ...opts, signal: ac.signal }).finally(() => clearTimeout(t));
 }
 
+// Optional dev-only fixture module (src/main/devmock.js). It is not part of
+// every checkout, so resolve it lazily: if it is absent, TDS_MOCK simply falls
+// through to the real network path instead of crashing the process.
+let _devMock; // undefined = not tried yet, null = not available
+function devMock() {
+  if (_devMock === undefined) {
+    try {
+      _devMock = require('./devmock');
+    } catch (e) {
+      if (e && e.code !== 'MODULE_NOT_FOUND') throw e;
+      _devMock = null;
+    }
+  }
+  return _devMock;
+}
+
 let vault, brokers, telegram;
 let autoLockMin = 15;
 let lastActivity = Date.now();
@@ -150,7 +166,10 @@ function registerIpc() {
   // ---------------- market data ----------------
   handle('data:http', async (url, asText) => {
     const u = new URL(url);
-    if (process.env.TDS_MOCK && !app.isPackaged) return require('./devmock')(url);
+    if (process.env.TDS_MOCK && !app.isPackaged) {
+      const mock = devMock();
+      if (mock) return mock(url);
+    }
     if (u.protocol !== 'https:' || !ALLOWED_HTTP.includes(u.hostname)) throw new Error('HOST_NOT_ALLOWED');
     const base = u.hostname;
     let hosts = MIRRORS[base] ? [goodHost[base], ...MIRRORS[base]].filter((x, i, a) => x && a.indexOf(x) === i) : [base];
