@@ -19,6 +19,7 @@ import * as registry from './data/registry.js';
 import * as candleStore from './data/candleStore.js';
 import * as quality from './data/quality.js';
 import * as riskEngine from './risk/riskEngine.js';
+import * as backtest from './strategies/backtest.js';
 import { createBinanceProvider } from './data/providers/binance.js';
 import { createOkxProvider } from './data/providers/okx.js';
 import { createYahooProvider } from './data/providers/yahoo.js';
@@ -47,6 +48,7 @@ if (root) {
     candleStore,
     quality,
     riskEngine,
+    backtest,
     providers,
   });
 }
@@ -58,6 +60,7 @@ export {
   candleStore,
   quality,
   riskEngine,
+  backtest,
   providers,
   createBinanceProvider,
   createOkxProvider,

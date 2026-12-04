@@ -57,9 +57,15 @@
 |---|---|
 | `src/core/risk/riskEngine.js` — حد الحجم + حد الخسارة اليومي + حد الصفقات + رفض `stale`/السبريد العالي/الشمعة غير المغلقة + Kill Switch + Audit Log | ✅ 4 |
 
-**حزمة المتصفح:** `src/renderer/js/core.js` — 57.3 KB، تكشف `TDS.core.{candles,rateLimit,registry,candleStore,quality,riskEngine,providers}`
+### المرحلة 7 — الـ Backtesting (النواة مكتملة ومُختبَرة)
 
-**الاختبارات: 9 حزم / 112 اختباراً — كلها ناجحة (10.0 ثانية)**
+| الوحدة | الاختبارات |
+|---|---|
+| `src/core/strategies/backtest.js` — محرك Backtest نقي (منع Look-ahead، تجاهل الشمعة غير المغلقة، عمولة، انزلاق، Win Rate، Profit Factor، Max Drawdown، Expectancy) | ✅ 3 |
+
+**حزمة المتصفح:** `src/renderer/js/core.js` — 60.9 KB، تكشف `TDS.core.{candles,rateLimit,registry,candleStore,quality,riskEngine,backtest,providers}`
+
+**الاختبارات: 10 حزم / 115 اختباراً — كلها ناجحة (11.3 ثانية)**
 
 ---
 
@@ -82,9 +88,10 @@
 
 ## 🔜 المتبقي بالترتيب
 
-### 🥇 المهمة التالية — إصلاح خطَي الواجهة المُبلَّغ عنهما (انظر 🐛 أدناه)
-- [ ] **BUG-1**: الرسمة (المخطط/الرسم التوضيحي) غير مكتملة عند أول إقلاع — أي تغيير في حجم الشاشة يصلحها
-- [ ] **BUG-2**: قائمة الفريمات "تنتقل للجنب بشكل غريب" عند إضافة فريم إلى المفضلة (★)
+### 🥇 المهمة التالية — التحقق من إصلاح خطَي الواجهة (مُصلَح في الكود — بانتظار المعاينة في `npm start`)
+- [x] **BUG-1 (إصلاح الكود)**: إضافة `requestAnimationFrame(() => this.draw.resize())` بعد `draw.load()` في `chartview.js:245` لضمان مطابقة الكانفاس والرسم بعد استقرار التخطيط ووصول البيانات
+- [x] **BUG-2 (إصلاح الكود)**: حفظ `anchor.getBoundingClientRect()` قبل `emit('activeView')` في `tfMenu` (`ui.js:56`) و`typeMenu` (`ui.js:94`) حتى لا ينزاح الموضع لليسار عند إعادة بناء الشريط
+- [ ] التحقق الفعلي في `npm start`: تأكيد اختفاء BUG-1 وBUG-2 بصرياً
 
 ### المرحلة 2 و3 — ربط الواجهة (تتطلب التطبيق شغّالاً ✅)
 - [x] مزوّدات النواة: `okx.js` · `yahoo.js` · `stooq.js` · `ipcProvider.js` (`MT5` / `OANDA` / `TD` / `CCXT`)
@@ -98,11 +105,11 @@
 ### المرحلة 5 و6 و7 و8 — المتبقي
 - [ ] cTrader (بموافقة Spotware)
 - [ ] ربط `riskEngine.js` بـ `tradebar.js` و`brokers.js` + زر Kill Switch وواجهة Paper Trading
-- [ ] المؤشرات + `src/core/strategies/backtest.js` + اختبارات مرجعية
+- [x] نواة `src/core/strategies/backtest.js` (3 اختبارات) — المتبقي: schema المؤشرات + اختبارات `ta.js`/`ta2.js`/`ta3.js` + ربط واجهة الـ 416 استراتيجية
 - [ ] المرحلة 8: `analysis.js` / `zone.js` + `news.js` + نافذة التراخيص + `electron-updater`
 
-### مستثنى كما اتفقنا
-**Git / CI** — تُنفَّذ منك بشكل منفصل.
+### Git / GitHub
+- [x] **إعداد Git / GitHub** — ✅ مُنجَز.
 
 ---
 

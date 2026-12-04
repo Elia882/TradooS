@@ -242,6 +242,7 @@
       this.loadingEl.style.display = bars.length ? 'none' : '';
       if (!bars.length) this.loadingEl.textContent = tr('noData');
       this.draw.load();
+      requestAnimationFrame(() => this.draw.resize());
       if (!this._restoring) this._lastSnap = this.snapNow();
       await this.computeIndicators();
       this.renderLegend();

@@ -53,7 +53,7 @@
   // ---------------- timeframe menu ----------------
   function tfMenu(anchor, view) {
     const favs = store.get('tfFavs', ['5m', '15m', '1h', '4h', '1D']);
-    const toggleFav = (tf) => { const f = store.get('tfFavs', ['5m', '15m', '1h', '4h', '1D']); const i = f.indexOf(tf); if (i >= 0) f.splice(i, 1); else f.push(tf); store.set('tfFavs', f.sort((a, b) => TDS.tfSeconds(a) - TDS.tfSeconds(b))); TDS.bus.emit('activeView', view); setTimeout(() => { const m = document.querySelector('.menu'); const sc = m ? m.scrollTop : 0; tfMenu(anchor, view); const m2 = document.querySelector('.menu'); if (m2) m2.scrollTop = sc; }, 0); };
+    const toggleFav = (tf) => { const f = store.get('tfFavs', ['5m', '15m', '1h', '4h', '1D']); const i = f.indexOf(tf); if (i >= 0) f.splice(i, 1); else f.push(tf); store.set('tfFavs', f.sort((a, b) => TDS.tfSeconds(a) - TDS.tfSeconds(b))); const r = anchor.getBoundingClientRect(); const savedAnchor = { getBoundingClientRect: () => (anchor.isConnected ? anchor.getBoundingClientRect() : r) }; TDS.bus.emit('activeView', view); setTimeout(() => { const m = document.querySelector('.menu'); const sc = m ? m.scrollTop : 0; tfMenu(savedAnchor, view); const m2 = document.querySelector('.menu'); if (m2) m2.scrollTop = sc; }, 0); };
     const item = (tf) => ({
       label: TDS.tfLabel(tf), active: view.state.interval === tf,
       onClick: () => view.setInterval(tf),
@@ -91,7 +91,7 @@
     const favs = typeFavs();
     menuAt(anchor, TDS.CHART_TYPES.map((k) => ({ label: tr(k === 'heikin' ? 'heikin' : k), icon: typeIcon(k), active: view.state.type === k,
       onClick: () => { view.setType(k); TDS.bus.emit('activeView', view); },
-      actions: [{ icon: favs.includes(k) ? '★' : '☆', title: tr('favorite'), onClick: () => { const f = typeFavs(); const i = f.indexOf(k); i >= 0 ? f.splice(i, 1) : f.push(k); TDS.store.set('typeFavs', f); TDS.bus.emit('activeView', view); setTimeout(() => typeMenu(anchor, view), 0); } }] })));
+      actions: [{ icon: favs.includes(k) ? '★' : '☆', title: tr('favorite'), onClick: () => { const f = typeFavs(); const i = f.indexOf(k); i >= 0 ? f.splice(i, 1) : f.push(k); TDS.store.set('typeFavs', f); const r = anchor.getBoundingClientRect(); const savedAnchor = { getBoundingClientRect: () => (anchor.isConnected ? anchor.getBoundingClientRect() : r) }; TDS.bus.emit('activeView', view); setTimeout(() => typeMenu(savedAnchor, view), 0); } }] })));
     const m = document.querySelector('.menu'); if (m) m.classList.add('tool-menu');
   }
 
