@@ -162,7 +162,7 @@
       const row = h('div.menu-item' + (it.active ? '.active' : '') + (it.danger ? '.danger' : ''), {
         onclick: (e) => { e.stopPropagation(); close(); it.onClick && it.onClick(); },
       }, h('span.mi-icon', null, it.icon || ''), h('span.mi-label', null, it.label), it.right ? h('span.mi-right', null, it.right) : null,
-        it.actions ? h('span.mi-actions', null, ...it.actions.map((a) => h('button.mi-act' + (a.danger ? '.danger' : ''), { title: a.title || '', onclick: (e) => { e.stopPropagation(); close(); a.onClick(); } }, a.icon))) : null);
+        it.actions ? h('span.mi-actions', null, ...it.actions.map((a) => h('button.mi-act' + (a.danger ? '.danger' : ''), { title: a.title || '', onclick: (e) => { e.stopPropagation(); if (!a.keepOpen) close(); a.onClick(e.currentTarget); } }, a.icon))) : null);
       el.append(row);
     }
     document.body.append(el);
