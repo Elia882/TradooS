@@ -2,14 +2,16 @@
   "name": "tradoos",
   "productName": "TradooS",
   "version": "1.7.5",
-  "description": "TradooS \u2014 the Future is yours. Charting & trading platform.",
+  "description": "TradooS — the Future is yours. Charting & trading platform.",
   "main": "src/main/main.js",
   "author": "TradooS",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "start": "electron .",
-    "test": "node test/vault.test.js",
+    "start": "npm run build:core && electron .",
+    "test": "node test/run.js",
+    "build:core": "esbuild src/core/index.js --bundle --format=iife --outfile=src/renderer/js/core.js",
+    "watch:core": "esbuild src/core/index.js --bundle --format=iife --outfile=src/renderer/js/core.js --watch",
     "dist": "electron-builder --win nsis",
     "dist:portable": "electron-builder --win portable",
     "build:win": "node build-win.js && electron-builder --win --x64 --prepackaged out/TradooS-win32-x64"
@@ -22,7 +24,8 @@
   "devDependencies": {
     "@electron/packager": "^18.4.4",
     "electron": "38.8.6",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.2"
   },
   "build": {
     "appId": "com.tradoos.app",

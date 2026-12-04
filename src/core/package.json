@@ -1,0 +1,6 @@
+{
+  "name": "@tradoos/core",
+  "private": true,
+  "type": "module",
+  "description": "Pure, testable business logic (data, indicators, strategies, risk). No DOM, no Electron, no network side effects. Bundled into the renderer by esbuild; imported directly by Node tests."
+}

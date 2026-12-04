@@ -55,13 +55,11 @@ function edit(file, fn) {
 
 console.log(`bumping version -> ${arg}`);
 
-// 1. package.json
-edit(PKG, (s) => {
-  const j = JSON.parse(s);
-  if (j.version === arg) return s;         // already current: no reformat
-  j.version = arg;
-  return JSON.stringify(j, null, 2) + '\n';
-});
+// 1. package.json — targeted text replace on the "version" line ONLY.
+//    A JSON.parse/stringify round-trip would silently re-encode unrelated
+//    escape sequences elsewhere in the file, so we never do one.
+//    If the version already matches, the replace is a no-op and edit() skips.
+edit(PKG, (s) => s.replace(/^(\s*"version"\s*:\s*")[^"]*(")/m, `$1${arg}$2`));
 
 // 2. installer/installer.nsi — both the display version and the 4-part file version
 edit(NSI, (s) => {

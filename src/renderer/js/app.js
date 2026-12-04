@@ -267,6 +267,11 @@
   async function boot() {
     try { const z = store.get('pageZoom', 1); if (z !== 1) window.tds.zoom.set(z); } catch {}
     TDS.i18n.apply();
+    // Start fetching the ~940 KB strategy library right away so it downloads
+    // while the shell and the vault refresh run; it is awaited below, BEFORE
+    // the Workspace restores charts, so a saved strategy can never render
+    // against an undefined TDS.STRATS.
+    const stratsP = TDS.strats.boot();
     const app = $('#app');
     const header = h('header#header');
     const tabs = h('div#tabs');
@@ -288,6 +293,7 @@
     if (TDS.settings.get().proxy) ipc(window.tds.net.setProxy(TDS.settings.get().proxy)).catch(() => {});
     await TDS.trading.refreshVault();
     const al = store.get('autoLock'); if (al != null) ipc(window.tds.vault.setAutoLock(al)).catch(() => {});
+    await stratsP;
     TDS.workspace = new TDS.Workspace(tabs, grid);
     TDS.toolbar = new Toolbar(left);
     buildHeader(header);

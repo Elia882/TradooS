@@ -105,13 +105,25 @@
     const lang = TDS.i18n.lang;
     const draw = () => {
       side.textContent = '';
-      for (const [k, l] of [['builtin', tr('builtIn')], ['strategies', tr('strategiesTab') + ' (' + (TDS.STRATS || []).length + ')'], ['mine', tr('myScripts')]]) side.append(h('div.ind-tab' + (tab === k ? '.on' : ''), { onclick: () => { tab = k; draw(); } }, l));
+      for (const [k, l] of [['builtin', tr('builtIn')], ['strategies', tr('strategiesTab') + ' (' + TDS.strats.count() + ')'], ['mine', tr('myScripts')]]) side.append(h('div.ind-tab' + (tab === k ? '.on' : ''), { onclick: () => { tab = k; draw(); } }, l));
       side.append(h('button.btn.sm.primary', { onclick: () => { m.close(); editor(view); } }, '＋ ' + tr('newScript')));
       list.textContent = '';
       const q = search.value.trim().toLowerCase();
       search.style.display = tab === 'strategies' ? 'none' : '';
       if (typeof m !== 'undefined' && m.box) m.box.style.width = tab === 'strategies' ? 'min(1180px, 94vw)' : '680px';
-      if (tab === 'strategies') { list.append(TDS.strategies.browser(view, () => m.close())); return; }
+      if (tab === 'strategies') {
+        // The ~940 KB library is loaded on demand; render a placeholder until it
+        // arrives rather than showing an empty list as if there were no strategies.
+        if (!TDS.strats.have()) {
+          list.append(h('div.ind-row.muted', null, tr('loading')));
+          TDS.strats.ensure().then(draw).catch(() => {
+            list.textContent = '';
+            list.append(h('div.ind-row', null, '⚠ ' + tr('error')));
+          });
+          return;
+        }
+        list.append(TDS.strategies.browser(view, () => m.close())); return;
+      }
       if (tab === 'builtin') {
         for (const d of TDS.indicators.BUILTIN) {
           const name = lang === 'ar' ? `${d.name} — ${d.ar}` : d.name;
